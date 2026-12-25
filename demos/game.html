@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Star Catch — Mini Game Demo</title>
+  <meta name="description" content="Star Catch: a free 30-second browser mini game demo built with plain HTML, CSS and JavaScript.">
+  <style>
+    :root { --ink:#eef6ff; --muted:#a9bcda; --panel:#16233d; --panel-2:#101a30; --line:rgba(160,190,235,.2); --gold:#fbbf24; --teal:#2dd4bf; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); line-height:1.5;
+      background: radial-gradient(1000px 520px at 80% -10%, rgba(45,212,191,.22), transparent 60%), radial-gradient(800px 480px at 0% 110%, rgba(129,140,248,.22), transparent 60%), #0b1324; }
+    .demo-bar { background:rgba(6,12,24,.85); color:#c9d9f2; font-size:.82rem; text-align:center; padding:9px 14px; border-bottom:1px solid var(--line); }
+    .demo-bar a { color:#fcd34d; font-weight:700; text-decoration:none; }
+    .page { max-width:620px; margin:0 auto; padding:26px 16px 40px; }
+    .head { text-align:center; margin-bottom:18px; }
+    .head h1 { margin:0 0 4px; font-size: clamp(1.7rem, 5vw, 2.2rem); letter-spacing:-.02em; }
+    .head h1 span { color: var(--gold); }
+    .head p { margin:0; color: var(--muted); font-size:.92rem; }
+    .game-card { background: linear-gradient(180deg, var(--panel), var(--panel-2)); border:1px solid var(--line); border-radius:24px; padding:18px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+    .hud { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom:14px; }
+    .hud-item { background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:14px; padding:10px; text-align:center; }
+    .hud-item small { display:block; font-size:.68rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); font-weight:800; margin-bottom:2px; }
+    .hud-item b { font-size:1.35rem; font-variant-numeric: tabular-nums; }
+    .hud-item.time.low b { color:#f87171; }
+    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; }
+    .cell { aspect-ratio: 1 / 1; border-radius:18px; border:1px solid var(--line); background: rgba(255,255,255,.035); color: var(--gold); font-size: clamp(2rem, 9vw, 3.1rem); display:grid; place-items:center; cursor:pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select:none; padding:0; transition: background .12s, transform .08s, border-color .12s; }
+    .cell:hover { background: rgba(255,255,255,.06); }
+    .cell:active { transform: scale(.97); }
+    .cell.has-star { background: radial-gradient(circle at 50% 40%, rgba(251,191,36,.24), rgba(251,191,36,.06)); border-color: rgba(251,191,36,.55); box-shadow: inset 0 0 28px rgba(251,191,36,.14); }
+    .cell.has-star.gold { background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.4), rgba(251,191,36,.2)); border-color:#fff; }
+    .cell .star-ico { display:block; line-height:1; filter: drop-shadow(0 0 10px rgba(251,191,36,.65)); animation: pop .16s ease-out; }
+    .cell.gold .star-ico { color:#fff7cc; filter: drop-shadow(0 0 14px rgba(255,255,255,.85)); }
+    @keyframes pop { from { transform: scale(.4); opacity:.2; } to { transform: scale(1); opacity:1; } }
+    .controls { display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:16px; }
+    .btn { min-height:48px; padding:11px 26px; border-radius:14px; border:0; font: inherit; font-weight:800; font-size:1rem; cursor:pointer; background: linear-gradient(135deg, #fbbf24, #f59e0b); color:#231603; box-shadow: 0 10px 24px rgba(245,158,11,.3); }
+    .btn:hover { filter: brightness(1.06); }
+    .btn:disabled { opacity:.5; cursor:not-allowed; filter:none; }
+    .status { text-align:center; color:var(--muted); font-size:.9rem; min-height:1.5em; margin:0; }
+    .status b { color: var(--ink); }
+    .legend { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:14px; color:var(--muted); font-size:.8rem; }
+    .legend span { display:inline-flex; align-items:center; gap:5px; }
+    .dot-star { color: var(--gold); }
+    .dot-gold { color:#fff7cc; text-shadow: 0 0 8px #fff; }
+    .note { text-align:center; color:#9db1d1; font-size:.8rem; margin:16px 0 0; }
+    @media (prefers-reduced-motion: reduce) { .cell .star-ico { animation: none; } .cell, .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">DEMO GAME · Star Catch — built with plain HTML, CSS &amp; JavaScript · <a href="../index.html">← Back to portfolio</a></div>
+
+  <main class="page">
+    <div class="head">
+      <h1>Star <span>Catch</span></h1>
+      <p>Tap the star before it disappears. You have 30 seconds! Gold stars give 2 points.</p>
+    </div>
+
+    <section class="game-card" aria-label="Star Catch game">
+      <div class="hud">
+        <div class="hud-item"><small>Score</small><b id="score">0</b></div>
+        <div class="hud-item time" id="time-box"><small>Time</small><b id="time">30s</b></div>
+        <div class="hud-item"><small>Best</small><b id="best">0</b></div>
+      </div>
+
+      <div class="grid" id="grid" aria-label="Game board">
+        <button class="cell" type="button" aria-label="Spot 1"></button>
+        <button class="cell" type="button" aria-label="Spot 2"></button>
+        <button class="cell" type="button" aria-label="Spot 3"></button>
+        <button class="cell" type="button" aria-label="Spot 4"></button>
+        <button class="cell" type="button" aria-label="Spot 5"></button>
+        <button class="cell" type="button" aria-label="Spot 6"></button>
+        <button class="cell" type="button" aria-label="Spot 7"></button>
+        <button class="cell" type="button" aria-label="Spot 8"></button>
+        <button class="cell" type="button" aria-label="Spot 9"></button>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="start-btn" type="button">▶ Start game</button>
+        <p class="status" id="status" role="status" aria-live="polite">Press Start. Tap / click the star as fast as you can!</p>
+      </div>
+
+      <div class="legend" aria-hidden="true">
+        <span><b class="dot-star">★</b> Normal star = 1 point</span>
+        <span><b class="dot-gold">★</b> Gold star = 2 points</span>
+      </div>
+    </section>
+
+    <p class="note">Demo only — no accounts, no ads, no data leaves this page. Best score is stored on this device only.</p>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var ROUND_SECONDS = 30;
+      var STAR_MS = 850;
+      var GOLD_CHANCE = 0.18;
+      var STORAGE_KEY = 'starcatch_best_demo';
+
+      var grid = document.getElementById('grid');
+      var cells = Array.prototype.slice.call(grid.querySelectorAll('.cell'));
+      var scoreEl = document.getElementById('score');
+      var timeEl = document.getElementById('time');
+      var timeBox = document.getElementById('time-box');
+      var bestEl = document.getElementById('best');
+      var startBtn = document.getElementById('start-btn');
+      var statusEl = document.getElementById('status');
+
+      var running = false;
+      var score = 0;
+      var timeLeft = ROUND_SECONDS;
+      var best = loadBest();
+      var starIndex = -1;
+      var starIsGold = false;
+      var tickTimer = null;
+      var starHideTimer = null;
+      var nextStarTimer = null;
+
+      bestEl.textContent = String(best);
+
+      function loadBest() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          var n = parseInt(raw, 10);
+          return isNaN(n) || n < 0 ? 0 : n;
+        } catch (e) { return 0; }
+      }
+
+      function saveBest(value) {
+        try { window.localStorage.setItem(STORAGE_KEY, String(value)); } catch (e) { /* private mode */ }
+      }
+
+      function randomIndex() {
+        var idx = Math.floor(Math.random() * cells.length);
+        // Avoid repeating the exact same cell twice in a row when possible.
+        if (idx === starIndex) idx = (idx + 1 + Math.floor(Math.random() * (cells.length - 1))) % cells.length;
+        return idx;
+      }
+
+      function clearStar() {
+        window.clearTimeout(starHideTimer);
+        if (starIndex >= 0 && cells[starIndex]) {
+          var old = cells[starIndex];
+          old.classList.remove('has-star', 'gold');
+          old.replaceChildren();
+        }
+        starIndex = -1;
+        starIsGold = false;
+      }
+
+      function showStar() {
+        if (!running) return;
+        clearStar();
+        starIndex = randomIndex();
+        starIsGold = Math.random() < GOLD_CHANCE;
+        var cell = cells[starIndex];
+        cell.classList.add('has-star');
+        if (starIsGold) cell.classList.add('gold');
+        var ico = document.createElement('span');
+        ico.className = 'star-ico';
+        ico.setAttribute('aria-hidden', 'true');
+        ico.textContent = '★';
+        cell.appendChild(ico);
+        cell.setAttribute('aria-label', 'Star appeared — tap to score');
+        starHideTimer = window.setTimeout(function () {
+          if (starIndex >= 0) {
+            cells[starIndex].setAttribute('aria-label', 'Empty spot');
+            clearStar();
+            scheduleStar(120 + Math.random() * 160);
+          }
+        }, STAR_MS);
+      }
+
+      function scheduleStar(delay) {
+        window.clearTimeout(nextStarTimer);
+        if (!running) return;
+        nextStarTimer = window.setTimeout(showStar, delay);
+      }
+
+      function updateHud() {
+        scoreEl.textContent = String(score);
+        timeEl.textContent = timeLeft + 's';
+        timeBox.classList.toggle('low', running && timeLeft <= 10);
+      }
+
+      function endGame() {
+        if (!running) return;
+        running = false;
+        window.clearInterval(tickTimer);
+        window.clearTimeout(starHideTimer);
+        window.clearTimeout(nextStarTimer);
+        if (starIndex >= 0) cells[starIndex].setAttribute('aria-label', 'Empty spot');
+        clearStar();
+        timeEl.textContent = '0s';
+        timeBox.classList.remove('low');
+
+        var newBest = score > best;
+        if (newBest) {
+          best = score;
+          bestEl.textContent = String(best);
+          saveBest(best);
+        }
+        startBtn.disabled = false;
+        startBtn.textContent = '↻ Play again';
+        statusEl.innerHTML = 'Time\'s up! You scored <b>' + score + '</b> point' + (score === 1 ? '' : 's') + '. '
+          + (newBest && score > 0 ? '🎉 New best score!' : 'Best score: ' + best + '.');
+      }
+
+      function startGame() {
+        if (running) return;
+        running = true;
+        score = 0;
+        timeLeft = ROUND_SECONDS;
+        updateHud();
+        cells.forEach(function (cell, index) {
+          cell.classList.remove('has-star', 'gold');
+          cell.replaceChildren();
+          cell.setAttribute('aria-label', 'Spot ' + (index + 1));
+        });
+        startBtn.disabled = true;
+        startBtn.textContent = 'Playing…';
+        statusEl.textContent = 'Go! Tap the stars as fast as you can.';
+
+        tickTimer = window.setInterval(function () {
+          timeLeft -= 1;
+          if (timeLeft <= 0) {
+            timeLeft = 0;
+            updateHud();
+            endGame();
+            return;
+          }
+          updateHud();
+        }, 1000);
+
+        scheduleStar(350);
+      }
+
+      grid.addEventListener('click', function (event) {
+        var cell = event.target.closest('.cell');
+        if (!cell) return;
+        var idx = cells.indexOf(cell);
+        if (!running || idx < 0 || idx !== starIndex) return;
+
+        score += starIsGold ? 2 : 1;
+        updateHud();
+        cell.setAttribute('aria-label', 'Spot ' + (idx + 1));
+        clearStar();
+        scheduleStar(110 + Math.random() * 140);
+      });
+
+      startBtn.addEventListener('click', startGame);
+
+      // Stop timers if the page is hidden mid-game so nothing carries over.
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && running) endGame();
+      });
+    })();
+  </script>
+</body>
+</html>
