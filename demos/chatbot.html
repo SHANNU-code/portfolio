@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ Chatbot Demo — Ruchulu Tiffin Centre (Fictional)</title>
+  <meta name="description" content="Working demo chatbot built with plain HTML, CSS and JavaScript. Answers FAQ using simple keyword matching — no API keys, no server.">
+  <style>
+    :root { --ink:#0f1f1e; --muted:#5f7774; --teal:#0f766e; --teal-dark:#0b5751; --teal-soft:#e3f4f1; --paper:#f3faf8; --line:#d6e8e4; --card:#ffffff; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: linear-gradient(180deg, #eaf7f4, var(--paper)); line-height:1.55; display:flex; flex-direction:column; }
+    .demo-bar { background:#10211f; color:#d5e9e5; font-size:.82rem; text-align:center; padding:9px 14px; }
+    .demo-bar a { color:#fcd34d; font-weight:700; text-decoration:none; }
+    .page { flex:1; width:100%; max-width:760px; margin:0 auto; padding:22px 14px 30px; display:flex; flex-direction:column; }
+    .top { text-align:center; margin-bottom:16px; }
+    .top h1 { font-size: clamp(1.35rem, 3.4vw, 1.75rem); margin:0 0 4px; letter-spacing:-.015em; }
+    .top p { margin:0; color:var(--muted); font-size:.9rem; }
+    .chat-card { flex:1; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:22px; overflow:hidden; box-shadow: 0 18px 40px rgba(11,70,64,.12); min-height: 520px; }
+    .chat-head { display:flex; align-items:center; gap:12px; padding:14px 18px; background: linear-gradient(135deg, #0f766e, #0b5751); color:#fff; }
+    .avatar { width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.18); font-size:1.25rem; flex:0 0 auto; }
+    .chat-head b { display:block; font-size:.98rem; }
+    .chat-head small { opacity:.85; font-size:.78rem; display:flex; align-items:center; gap:5px; }
+    .dot-online { width:8px; height:8px; border-radius:50%; background:#6ee7b7; display:inline-block; }
+    .demo-ribbon { margin-left:auto; font-size:.68rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; background:rgba(255,255,255,.16); border-radius:999px; padding:4px 10px; }
+    .messages { flex:1; overflow-y:auto; padding:18px 16px; display:flex; flex-direction:column; gap:10px; background: #f8fcfb; max-height: 52vh; min-height: 280px; }
+    .msg { display:flex; max-width:88%; }
+    .msg.user { align-self:flex-end; }
+    .msg.bot { align-self:flex-start; }
+    .bubble { padding:10px 14px; border-radius:16px; font-size:.93rem; white-space:pre-line; overflow-wrap:anywhere; }
+    .msg.bot .bubble { background:#fff; border:1px solid var(--line); border-bottom-left-radius:5px; color:var(--ink); }
+    .msg.user .bubble { background:var(--teal); color:#fff; border-bottom-right-radius:5px; }
+    .typing .bubble { display:inline-flex; gap:4px; align-items:center; padding:12px 15px; }
+    .typing i { width:6px; height:6px; border-radius:50%; background:#8fb8b2; display:inline-block; animation: bounce 1s infinite ease-in-out; }
+    .typing i:nth-child(2) { animation-delay: .15s; }
+    .typing i:nth-child(3) { animation-delay: .3s; }
+    @keyframes bounce { 0%, 80%, 100% { transform: translateY(0); opacity:.5; } 40% { transform: translateY(-4px); opacity:1; } }
+    .chips { display:flex; flex-wrap:wrap; gap:7px; padding:10px 14px 4px; background:#f8fcfb; }
+    .chip { border:1px solid var(--line); background:#fff; color:var(--teal-dark); font-weight:600; font-size:.82rem; padding:7px 12px; border-radius:999px; cursor:pointer; }
+    .chip:hover { background:var(--teal-soft); border-color:#a9d8d1; }
+    .composer { display:flex; gap:8px; padding:12px 14px 14px; background:#f8fcfb; border-top:1px solid var(--line); }
+    .composer input { flex:1; min-width:0; padding:11px 14px; border-radius:12px; border:1.5px solid var(--line); font:inherit; font-size:.95rem; background:#fff; }
+    .composer input:focus { outline:none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,118,110,.14); }
+    .send { border:0; background:var(--teal); color:#fff; font-weight:700; padding:0 18px; border-radius:12px; cursor:pointer; font-size:.93rem; min-height:46px; }
+    .send:hover { background:var(--teal-dark); }
+    .human-row { display:flex; justify-content:center; padding:0 14px 12px; background:#f8fcfb; }
+    .human { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:8px 15px; font-weight:700; font-size:.83rem; color:var(--ink); cursor:pointer; }
+    .human:hover { border-color:var(--teal); color:var(--teal-dark); }
+    .note { text-align:center; color:var(--muted); font-size:.8rem; margin:14px 0 0; }
+    @media (max-width: 480px) { .page { padding: 14px 10px 22px; } .chat-card { border-radius:18px; } .msg { max-width: 92%; } }
+    @media (prefers-reduced-motion: reduce) { .typing i { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">DEMO CHATBOT · Answers are sample data for a fictional tiffin centre · <a href="../index.html">← Back to portfolio</a></div>
+
+  <main class="page">
+    <div class="top">
+      <h1>FAQ Chatbot Demo</h1>
+      <p>Ask about timings, menu, delivery or ordering. Built with plain HTML, CSS and JavaScript — no server, no API keys.</p>
+    </div>
+
+    <section class="chat-card" aria-label="Demo chatbot conversation">
+      <div class="chat-head">
+        <span class="avatar" aria-hidden="true">🤖</span>
+        <div>
+          <b>Ruchulu Tiffin Bot</b>
+          <small><span class="dot-online" aria-hidden="true"></span> Online · demo answers only</small>
+        </div>
+        <span class="demo-ribbon">Demo</span>
+      </div>
+
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
+
+      <div class="chips" id="chips" aria-label="Suggested questions"></div>
+
+      <div class="human-row">
+        <button class="human" id="human-btn" type="button">💬 Talk to a human (demo)</button>
+      </div>
+
+      <form class="composer" id="chat-form" autocomplete="off">
+        <label for="chat-input" class="sr-only" style="position:absolute;left:-9999px">Type your question</label>
+        <input id="chat-input" type="text" maxlength="300" placeholder="Type a question, e.g. What are your timings?" aria-label="Type your question">
+        <button class="send" type="submit">Send</button>
+      </form>
+    </section>
+
+    <p class="note">Demo only — no real business, no real orders. In a real client bot, "Talk to a human" opens the owner's WhatsApp.</p>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* FAQ knowledge base — replace these answers for a real client. */
+      var FAQ = [
+        { keys: ['timing', 'timings', 'time', 'open', 'close', 'hours', 'morning', 'evening'], a: 'We are open 6 AM – 9 PM every day (demo).\nBreakfast: 6–10 AM · Lunch: 12–3 PM · Dinner: 6–9 PM.' },
+        { keys: ['menu', 'price', 'prices', 'cost', 'rate', 'idli', 'dosa', 'meal', 'meals', 'chapati', 'what do you have', 'food'], a: 'Today\'s demo menu:\n• Idli (2 pcs) – ₹30\n• Plain Dosa – ₹40\n• Veg Meals – ₹80\n• Chapati (2 pcs) – ₹40' },
+        { keys: ['delivery', 'deliver', 'area', 'where', 'location', 'address', 'reach', 'radius'], a: 'We deliver within 3 km of our shop (demo area). Free delivery on orders above ₹149 (demo offer).' },
+        { keys: ['order', 'how to order', 'whatsapp', 'phone', 'call', 'book', 'contact'], a: 'To order, message us on WhatsApp or call us (demo). In this sample, no real order is placed.' },
+        { keys: ['payment', 'pay', 'upi', 'cash', 'gpay', 'phonepe', 'paytm'], a: 'We accept cash and UPI (GPay / PhonePe / Paytm). Pay only after confirming your order (demo).' },
+        { keys: ['party', 'bulk', 'function', 'event', 'wedding', 'functions'], a: 'Yes, for parties and functions please order at least 1 day in advance. Bulk prices are shared on request (demo).' },
+        { keys: ['monthly', 'subscription', 'plan', 'plans', 'week', 'tiffin plan'], a: 'Monthly tiffin plans are available (demo). Tell us how many meals per day you need and we will share a plan.' },
+        { keys: ['veg', 'vegetarian', 'nonveg', 'chicken', 'egg', 'non'], a: 'This demo menu is pure vegetarian. A real client\'s full menu would be listed on their website.' },
+        { keys: ['who', 'owner', 'name', 'about', 'real'], a: 'Ruchulu Tiffin Centre is a fictional demo business made to show how a simple FAQ chatbot works.' }
+      ];
+
+      var QUICK = [
+        'What are your timings?',
+        'Show me the menu and prices',
+        'Do you deliver to my area?',
+        'How do I order?',
+        'Monthly tiffin plan?',
+        'Party orders?'
+      ];
+
+      var messagesEl = document.getElementById('messages');
+      var chipsEl = document.getElementById('chips');
+      var form = document.getElementById('chat-form');
+      var input = document.getElementById('chat-input');
+      var humanBtn = document.getElementById('human-btn');
+      var history = [];
+      var busy = false;
+
+      function scrollBottom() { messagesEl.scrollTop = messagesEl.scrollHeight; }
+
+      function addBubble(text, who) {
+        var row = document.createElement('div');
+        row.className = 'msg ' + who;
+        var bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.textContent = text;
+        row.appendChild(bubble);
+        messagesEl.appendChild(row);
+        scrollBottom();
+        return row;
+      }
+
+      function showTyping() {
+        var row = document.createElement('div');
+        row.className = 'msg bot typing';
+        row.setAttribute('aria-hidden', 'true');
+        var bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.innerHTML = '<i></i><i></i><i></i>';
+        row.appendChild(bubble);
+        messagesEl.appendChild(row);
+        scrollBottom();
+        return row;
+      }
+
+      function answerFor(question) {
+        var q = ' ' + question.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+        var best = null;
+        var bestScore = 0;
+        FAQ.forEach(function (item) {
+          var score = 0;
+          item.keys.forEach(function (key) {
+            if (q.indexOf(' ' + key + ' ') !== -1 || q.indexOf(key + ' ') !== -1) score += key.indexOf(' ') !== -1 ? 2 : 1;
+          });
+          if (score > bestScore) { bestScore = score; best = item; }
+        });
+        return best && bestScore > 0 ? best.a : 'Sorry, I don\'t know that yet. 😕\nPlease ask about timings, menu, delivery, payment, monthly plans or party orders — or tap "Talk to a human".';
+      }
+
+      function say(text) {
+        return new Promise(function (resolve) {
+          var typing = showTyping();
+          window.setTimeout(function () {
+            typing.remove();
+            addBubble(text, 'bot');
+            resolve();
+          }, 380);
+        });
+      }
+
+      async function handleQuestion(text) {
+        var clean = String(text || '').trim();
+        if (!clean || busy) return;
+        busy = true;
+        history.push(clean);
+        addBubble(clean, 'user');
+        input.value = '';
+        await say(answerFor(clean));
+        busy = false;
+        input.focus();
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        handleQuestion(input.value);
+      });
+
+      chipsEl.addEventListener('click', function (event) {
+        var chip = event.target.closest('.chip');
+        if (!chip) return;
+        handleQuestion(chip.getAttribute('data-q') || chip.textContent);
+      });
+
+      humanBtn.addEventListener('click', async function () {
+        if (busy) return;
+        busy = true;
+        addBubble('👋 Please talk to a human.', 'user');
+        await say('Demo only: in a real client bot this button opens the owner\'s WhatsApp with your question. No message was sent here.');
+        busy = false;
+      });
+
+      QUICK.forEach(function (text) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip';
+        chip.setAttribute('data-q', text);
+        chip.textContent = text;
+        chipsEl.appendChild(chip);
+      });
+
+      addBubble('Namaste! 🙏 I\'m a demo FAQ bot for Ruchulu Tiffin Centre (a fictional business).\nAsk me about timings, menu, delivery, payment or monthly plans.', 'bot');
+    })();
+  </script>
+</body>
+</html>
