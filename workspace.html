@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work Hub — Owner's Launchpad | Shanmukha Anand</title>
+  <meta name="description" content="Owner's launchpad: open Gmail, GitHub, Netlify, Fiverr, Upwork, Search Console and other official websites from one page. No passwords are stored here.">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root {
+      --ink:#0f1f1e; --muted:#5f7774; --teal:#0f766e; --teal-dark:#0b5751; --teal-soft:#e3f4f1;
+      --amber:#f59e0b; --amber-soft:#fff2da; --line:#d6e8e4; --paper:#f3faf8; --card:#fff; --danger:#b45309;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; color:var(--ink); background:var(--paper); line-height:1.6; -webkit-font-smoothing:antialiased; }
+    a { color: var(--teal-dark); }
+    .topbar { background:#10211f; color:#d5e9e5; font-size:.82rem; text-align:center; padding:10px 14px; }
+    .topbar a { color:#fcd34d; font-weight:700; text-decoration:none; }
+    .wrap { width:100%; max-width:1060px; margin:0 auto; padding:0 18px; }
+    header.hero { background: linear-gradient(160deg, #eefbf8 0%, #fff7e8 100%); border-bottom:1px solid var(--line); padding:34px 0 38px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:.76rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--teal-dark); margin:0 0 10px; }
+    .eyebrow::before { content:""; width:9px; height:9px; border-radius:50%; background:#10b981; box-shadow:0 0 0 4px rgba(16,185,129,.18); }
+    h1 { font-size:clamp(1.8rem, 4.5vw, 2.6rem); line-height:1.15; letter-spacing:-.02em; margin:0 0 12px; }
+    .lead { color:var(--ink); max-width:64ch; margin:0 0 16px; font-size:1.03rem; }
+    .notice { background:var(--amber-soft); border:1px solid #f6dba8; color:#6b4a12; border-radius:14px; padding:12px 15px; font-size:.9rem; max-width:76ch; margin:0; }
+    .notice strong { color:#7c3a06; }
+    main { padding: 30px 0 46px; }
+    section { margin-bottom: 34px; }
+    h2 { font-size:clamp(1.25rem, 2.8vw, 1.65rem); letter-spacing:-.015em; margin:0 0 6px; }
+    .sub { color:var(--muted); margin:0 0 16px; font-size:.94rem; }
+    .groups { display:grid; gap:18px; }
+    .group { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 6px 18px rgba(11,70,64,.06); }
+    .group h3 { margin:0 0 4px; font-size:1.04rem; display:flex; align-items:center; gap:8px; }
+    .group .hint { margin:0 0 12px; color:var(--muted); font-size:.85rem; }
+    .links { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:9px; }
+    .link { display:flex; flex-direction:column; gap:1px; text-decoration:none; background:#fbfefd; border:1px solid var(--line); border-radius:12px; padding:11px 13px; min-height:60px; transition: border-color .15s, transform .12s, background .15s; }
+    .link:hover { border-color:var(--teal); background:var(--teal-soft); transform:translateY(-1px); }
+    .link b { color:var(--ink); font-size:.93rem; }
+    .link span { color:var(--muted); font-size:.78rem; line-height:1.4; }
+    .link::after { content:"Open official site ↗"; color:var(--teal-dark); font-size:.72rem; font-weight:800; margin-top:5px; letter-spacing:.02em; }
+    .link.private { background:#f7f9ff; border-style:dashed; }
+    .link.private::after { content:"Private — only works with your VPN/local PC"; color:#4c51bf; }
+    .link.doc::after { content:"Open guide ↗"; color:var(--teal-dark); }
+
+    .safety { display:grid; grid-template-columns: 1.1fr .9fr; gap:18px; align-items:start; }
+    .panel { background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow:0 6px 18px rgba(11,70,64,.06); }
+    .panel.warn { background:#fffaf0; border-color:#f6dba8; }
+    .panel h3 { margin:0 0 10px; font-size:1.03rem; }
+    .rules { margin:0; padding:0; list-style:none; display:grid; gap:10px; }
+    .rules li { position:relative; padding-left:28px; font-size:.9rem; color:#2c4340; }
+    .rules li b { color:var(--ink); }
+    .rules li::before { position:absolute; left:0; top:0; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:.72rem; font-weight:800; background:var(--teal-soft); color:var(--teal-dark); }
+    .rules li:nth-child(1)::before { content:"1"; } .rules li:nth-child(2)::before { content:"2"; }
+    .rules li:nth-child(3)::before { content:"3"; } .rules li:nth-child(4)::before { content:"4"; }
+    .rules li:nth-child(5)::before { content:"5"; }
+    .warn .rules li::before { background:#fde7c3; color:#92400e; }
+    .steps { counter-reset: step; list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+    .steps li { position:relative; padding-left:34px; font-size:.9rem; color:#2c4340; }
+    .steps li::before { counter-increment: step; content: counter(step); position:absolute; left:0; top:0; width:24px; height:24px; border-radius:8px; display:grid; place-items:center; font-size:.78rem; font-weight:800; background:var(--teal); color:#fff; }
+    .steps li b { color:var(--ink); }
+
+    .checklist { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+    .checklist li { display:flex; gap:10px; align-items:flex-start; font-size:.9rem; color:#2c4340; }
+    .checklist input { width:18px; height:18px; margin-top:3px; accent-color:var(--teal); flex:0 0 auto; }
+    .checklist label { cursor:pointer; }
+    .progress { margin:12px 0 0; font-size:.84rem; font-weight:700; color:var(--teal-dark); }
+    .reset { margin-top:10px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:7px 12px; font:inherit; font-size:.82rem; font-weight:700; color:var(--ink); cursor:pointer; }
+    .reset:hover { border-color:var(--teal); color:var(--teal-dark); }
+
+    .back { display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 18px; border-radius:12px; font-weight:700; text-decoration:none; font-size:.92rem; border:1.5px solid transparent; }
+    .btn-main { background:var(--teal); color:#fff; }
+    .btn-main:hover { background:var(--teal-dark); }
+    .btn-ghost { background:#fff; border-color:var(--line); color:var(--ink); }
+    .btn-ghost:hover { border-color:var(--teal); color:var(--teal-dark); }
+    footer { border-top:1px solid var(--line); padding:20px 0 34px; color:var(--muted); font-size:.82rem; }
+    footer p { margin:0 0 8px; }
+    .nowrap { white-space:nowrap; }
+
+    @media (max-width: 860px) { .links { grid-template-columns: repeat(2, minmax(0,1fr)); } .safety { grid-template-columns:1fr; } }
+    @media (max-width: 540px) { .links { grid-template-columns:1fr; } .wrap { padding:0 14px; } header.hero { padding:26px 0 28px; } .group, .panel { padding:16px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">OWNER'S WORK HUB · Public shortcut page — <strong>never type passwords here</strong> · <a href="index.html">← Client portfolio</a></div>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">One page for all your work accounts</p>
+      <h1>Your work launchpad — from any PC, laptop or phone.</h1>
+      <p class="lead">Open Gmail, GitHub, Netlify, Fiverr, Upwork, Google Search Console and the rest from here in one tap. Each button opens the <strong>official website</strong> in a new tab — you sign in and sign out there, on that platform's real login page.</p>
+      <p class="notice"><strong>Honest note:</strong> This page has <strong>no login of its own</strong> and stores <strong>no passwords</strong>. Anything written in a public web page can be read by anyone, so a password box here would be fake safety. Your private tracker (<strong>EarnStudio</strong>) has the real login — open it from your own bookmark, not from this public page.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="launch-title">
+      <h2 id="launch-title">1. Open your work accounts</h2>
+      <p class="sub">All links go to official HTTPS websites. Check the address bar before typing a password.</p>
+      <div class="groups">
+        <div class="group">
+          <h3>📬 Messages &amp; selling</h3>
+          <p class="hint">Where buyers contact you and where you deliver work.</p>
+          <div class="links">
+            <a class="link" href="https://mail.google.com" target="_blank" rel="noopener noreferrer"><b>Gmail</b><span>Read enquiries &amp; send quotes</span></a>
+            <a class="link" href="https://www.fiverr.com" target="_blank" rel="noopener noreferrer"><b>Fiverr</b><span>Post gigs, reply to buyers, deliver</span></a>
+            <a class="link" href="https://www.upwork.com" target="_blank" rel="noopener noreferrer"><b>Upwork</b><span>Proposals &amp; contracts</span></a>
+            <a class="link" href="https://web.whatsapp.com" target="_blank" rel="noopener noreferrer"><b>WhatsApp Web</b><span>Reply to local clients</span></a>
+            <a class="link" href="https://www.urbanpro.com" target="_blank" rel="noopener noreferrer"><b>UrbanPro</b><span>Find tuition students</span></a>
+            <a class="link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer"><b>LinkedIn</b><span>Share your portfolio post</span></a>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>🛠️ Build &amp; learn</h3>
+          <p class="hint">Free tools to do the work and get better every day.</p>
+          <div class="links">
+            <a class="link" href="https://opencode.ai" target="_blank" rel="noopener noreferrer"><b>OpenCode</b><span>AI coding agent for websites &amp; tools</span></a>
+            <a class="link" href="https://translate.google.com" target="_blank" rel="noopener noreferrer"><b>Google Translate</b><span>First-pass translation — always review it</span></a>
+            <a class="link" href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener noreferrer"><b>MDN — Learn Web Development</b><span>Free HTML, CSS &amp; JavaScript lessons</span></a>
+            <a class="link" href="https://www.freecodecamp.org/learn" target="_blank" rel="noopener noreferrer"><b>freeCodeCamp</b><span>Free practice with certificates</span></a>
+            <a class="link" href="https://docs.google.com" target="_blank" rel="noopener noreferrer"><b>Google Docs / Drive</b><span>Typing, formatting &amp; file storage</span></a>
+            <a class="link" href="https://www.canva.com" target="_blank" rel="noopener noreferrer"><b>Canva (free)</b><span>Simple social posts &amp; banners</span></a>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>🚀 Publish &amp; track</h3>
+          <p class="hint">Put your portfolio and demo projects online for free.</p>
+          <div class="links">
+            <a class="link" href="https://github.com/new" target="_blank" rel="noopener noreferrer"><b>GitHub — new repository</b><span>Upload the <code>Portfolio</code> folder here for GitHub Pages</span></a>
+            <a class="link" href="https://github.com" target="_blank" rel="noopener noreferrer"><b>GitHub dashboard</b><span>Files, Settings → Pages, commits</span></a>
+            <a class="link" href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer"><b>Netlify Drop</b><span>Drag the Portfolio folder for an instant link</span></a>
+            <a class="link" href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer"><b>Cloudflare Pages</b><span>Upload assets or connect GitHub</span></a>
+            <a class="link" href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer"><b>Google Search Console</b><span>Verify your site &amp; submit sitemap.xml</span></a>
+            <a class="link" href="https://itch.io" target="_blank" rel="noopener noreferrer"><b>itch.io</b><span>List browser games / prototypes</span></a>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>💳 Forms &amp; getting paid</h3>
+          <p class="hint">Contact forms and legitimate payment services. Check age/KYC rules — under 18 needs a parent/guardian.</p>
+          <div class="links">
+            <a class="link" href="https://formspree.io" target="_blank" rel="noopener noreferrer"><b>Formspree</b><span>Contact form for any host (free tier)</span></a>
+            <a class="link" href="https://web3forms.com" target="_blank" rel="noopener noreferrer"><b>Web3Forms</b><span>Free contact-form access key</span></a>
+            <a class="link" href="https://gumroad.com" target="_blank" rel="noopener noreferrer"><b>Gumroad</b><span>Sell templates / notes / digital guides</span></a>
+            <a class="link" href="https://razorpay.com" target="_blank" rel="noopener noreferrer"><b>Razorpay</b><span>Online payments later (KYC required)</span></a>
+            <a class="link" href="https://www.paypal.com" target="_blank" rel="noopener noreferrer"><b>PayPal</b><span>International payouts (check fees)</span></a>
+            <a class="link" href="https://wise.com" target="_blank" rel="noopener noreferrer"><b>Wise</b><span>Low-cost international transfers</span></a>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>🔒 Your private control room</h3>
+          <p class="hint">EarnStudio keeps goals, income, clients and invoices. It has its own real login and is never linked publicly.</p>
+          <div class="links">
+            <a class="link private" href="http://127.0.0.1:8765" target="_blank" rel="noopener noreferrer"><b>EarnStudio (this PC only)</b><span>Works only on the PC where you started EarnStudio</span></a>
+            <a class="link doc" href="README.md" target="_blank" rel="noopener noreferrer"><b>Portfolio README</b><span>Setup, hosting &amp; contact-form instructions</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="safety-title">
+      <h2 id="safety-title">2. Login &amp; logout safely from any PC / laptop / phone</h2>
+      <p class="sub">These rules work on every device and every account.</p>
+      <div class="safety">
+        <div class="panel">
+          <h3>✅ Do this</h3>
+          <ul class="rules">
+            <li><b>Only type passwords on the official site.</b> Open it from this hub, then check the address bar: <code>google.com</code>, <code>github.com</code>, <code>netlify.com</code>, <code>fiverr.com</code>, <code>upwork.com</code>. Never enter your Gmail password into any other page or "login portal".</li>
+            <li><b>Turn on 2-Step Verification (2FA)</b> for Gmail, GitHub, Netlify, Fiverr, Upwork and your bank — use Google Authenticator or your phone number. This protects you even if a password leaks.</li>
+            <li><b>On your own device:</b> sign in normally, lock the screen when you step away, and keep the device updated.</li>
+            <li><b>On a shared / college / public PC:</b> use Chrome Guest mode or an incognito window, <b>sign out</b> of every site before leaving, and close all tabs. Avoid opening your bank or EarnStudio on public PCs — do banking and private work only on your own phone/PC.</li>
+            <li><b>EarnStudio sessions:</b> Settings → <b>Sign out</b> ends that device. Settings → <b>Sign out all other devices</b> ends every other device. Settings → <b>Change password</b> signs out everything else at once.</li>
+          </ul>
+        </div>
+        <div class="panel warn">
+          <h3>🚩 Never do this</h3>
+          <ul class="rules">
+            <li><b>Never share OTPs, UPI PINs, CVV, passwords or Aadhaar OTPs</b> with anyone — not a "client", "employer", "bank officer" or "support agent". No real client ever needs them.</li>
+            <li><b>Do not save passwords in the browser</b> on a shared or public computer. If it asks "Save password?", click Never / Not now.</li>
+            <li><b>Do not accept overpayments</b> or "refund the extra" requests — a common scam. Confirm money in your own bank/UPI app before delivering.</li>
+            <li><b>Never pay a registration, training or security deposit fee</b> to get work. Real work pays you.</li>
+            <li><b>Never upload</b> your <code>EarnStudio</code> folder, database, passbook, Aadhaar or UPI QR images to any website or chat.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="today-title">
+      <h2 id="today-title">3. Today's work checklist (2 hours)</h2>
+      <p class="sub">Tick these off on the device you are using. These ticks are saved only in this browser — your real 43-task progress is inside EarnStudio.</p>
+      <div class="safety">
+        <div class="panel">
+          <h3>Every working day</h3>
+          <ul class="checklist" id="daily-list">
+            <li><input type="checkbox" id="d1" data-key="learn"><label for="d1"><b>30 min learn/build:</b> follow one free lesson or improve one demo with OpenCode.</label></li>
+            <li><input type="checkbox" id="d2" data-key="outreach"><label for="d2"><b>60 min outreach:</b> send 10 personalised messages to real local businesses (use prompt p01/p02 in EarnStudio).</label></li>
+            <li><input type="checkbox" id="d3" data-key="samples"><label for="d3">Offer a <b>free sample made for their business</b> (poster / mini homepage design).</label></li>
+            <li><input type="checkbox" id="d4" data-key="followup"><label for="d4"><b>20 min follow-ups:</b> reply fast and follow up with everyone due today in EarnStudio → Clients.</label></li>
+            <li><input type="checkbox" id="d5" data-key="log"><label for="d5"><b>10 min admin:</b> log leads, income and tasks in EarnStudio; ask happy clients for a real testimonial.</label></li>
+          </ul>
+          <p class="progress" id="daily-progress" role="status" aria-live="polite">0 of 5 done today</p>
+          <button class="reset" id="reset-daily" type="button">Reset checklist</button>
+        </div>
+        <div class="panel">
+          <h3>First income — the simple path</h3>
+          <ol class="steps">
+            <li><b>Publish this portfolio</b> (GitHub Pages or Netlify Drop). Add your WhatsApp/email in <code>script.js</code> and connect the contact form.</li>
+            <li><b>Pick 2 services you can do now</b> — e.g. one-page website (₹1,999+) and typing/translation (₹30/page or ₹0.8/word).</li>
+            <li><b>Post your first Fiverr gig</b> using prompt p29: “I will build a mobile-friendly one-page website.”</li>
+            <li><b>List 30 real local leads</b> in EarnStudio → Clients: tiffin centres, cafés, boutiques, coaching centres, gyms, cyber cafés.</li>
+            <li><b>Send 10 messages a day.</b> Short, personal, with your portfolio link and 2 free sample ideas.</li>
+            <li><b>Close with clear scope &amp; price:</b> 50% advance for custom work, deliver, test on your phone, then collect the balance via UPI/bank and make an invoice in EarnStudio.</li>
+            <li><b>Ask for a real review + referral</b>, then raise your price slowly. No fake reviews, ever.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="back">
+      <a class="btn btn-main" href="index.html">← Back to my portfolio</a>
+      <a class="btn btn-ghost" href="demos/chatbot.html">See chatbot demo</a>
+      <a class="btn btn-ghost" href="demos/game.html">Play Star Catch</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Remember:</strong> a public web page can never keep your Gmail or publishing passwords secret. Log in only on the official websites above, and keep your private EarnStudio tracker off public hosting.</p>
+      <p>Work Hub · part of <a href="index.html">Shanmukha Anand's portfolio</a> · <span class="nowrap">No tracking · No stored passwords</span></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var KEY = 'workhub_daily_v1';
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('#daily-list input[type="checkbox"]'));
+      var progress = document.getElementById('daily-progress');
+      var reset = document.getElementById('reset-daily');
+      if (!boxes.length) return;
+
+      function todayKey() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function load() {
+        try {
+          var raw = window.localStorage.getItem(KEY);
+          var data = raw ? JSON.parse(raw) : null;
+          return data && data.day === todayKey() && data.done ? data.done : {};
+        } catch (e) { return {}; }
+      }
+
+      function save(done) {
+        try { window.localStorage.setItem(KEY, JSON.stringify({ day: todayKey(), done: done })); } catch (e) { /* private mode */ }
+      }
+
+      function paint() {
+        var done = load();
+        var count = 0;
+        boxes.forEach(function (box) {
+          box.checked = !!done[box.getAttribute('data-key')];
+          if (box.checked) count += 1;
+        });
+        progress.textContent = count + ' of ' + boxes.length + ' done today' + (count === boxes.length ? ' 🎉' : '');
+      }
+
+      boxes.forEach(function (box) {
+        box.addEventListener('change', function () {
+          var done = load();
+          done[box.getAttribute('data-key')] = box.checked;
+          save(done);
+          paint();
+        });
+      });
+
+      reset.addEventListener('click', function () {
+        save({});
+        paint();
+      });
+
+      paint();
+    })();
+  </script>
+</body>
+</html>

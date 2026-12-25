@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /workspace.html
+
+Sitemap: https://shannu-code.github.io/portfolio/sitemap.xml
