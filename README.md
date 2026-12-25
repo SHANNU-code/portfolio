@@ -10,6 +10,16 @@ It includes:
 
 ---
 
+## Live website (already published)
+
+- **GitHub Pages:** https://shannu-code.github.io/portfolio/
+- **Netlify:** https://shanmukha-anand-portfolio.netlify.app/
+- **Owner Work Hub:** https://shannu-code.github.io/portfolio/workspace.html (on Netlify: https://shanmukha-anand-portfolio.netlify.app/workspace)
+
+`sitemap.xml` and `robots.txt` already point to the GitHub Pages URL. Only the files inside `Portfolio/` were published — never `EarnStudio` or its private data. Netlify's free plan adds its own badge/script to HTML pages and rewrites page links to clean URLs like `/demos/shop`; the files in this folder stay as the plain static originals.
+
+---
+
 ## 1. Preview it on your PC
 
 Just double-click **`index.html`** — it opens in your browser and everything works except sending the (not yet connected) contact form.
@@ -39,7 +49,7 @@ python -m http.server 5500
    `WHATSAPP_NUMBER` and `EMAIL` appear above the form as direct contact buttons. To change them, edit the values inside the quotes and save. **Never** put a phone you don't want public, and never put OTPs, bank details or passwords in these files.
 3. **Prices** — update any ₹ amounts in `index.html` (services + form dropdown) if you change your starting prices.
 4. **Your real demo links** — once you build your own demo projects, replace the cards in the Demos section and add/remove files in `demos/`.
-5. **Site URL** — after hosting (step 4), replace `https://YOUR-USERNAME.github.io/portfolio/` in `sitemap.xml` with your real URL.
+5. **Site URL** — already done: `sitemap.xml` and `robots.txt` use the live URL `https://shannu-code.github.io/portfolio/`. If you move to a different domain later, update both files.
 
 > No fake reviews: when a real client gives feedback, add it only with their permission and their real words.
 
@@ -92,6 +102,8 @@ Set `EMAIL` and `FORM_MODE: 'email'`. Opens the visitor's email app with the mes
 
 ## 4. Host it free so anyone can open it anywhere
 
+> **Already published (25 Dec 2026):** GitHub Pages → `https://shannu-code.github.io/portfolio/` · Netlify → `https://shanmukha-anand-portfolio.netlify.app/`. Keep the steps below for redeploying or moving to another host later.
+
 ### Option A — GitHub Pages (you asked about GitHub)
 You don't need to install anything — upload from the browser:
 1. Create a free account at [github.com](https://github.com) and verify your email.
@@ -126,9 +138,9 @@ You don't need to install anything — upload from the browser:
 ## 5. Add it to Google Search Console (so Google can find it)
 
 1. Go to [search.google.com/search-console](https://search.google.com/search-console) and sign in with your Google account.
-2. Click **Add property → URL prefix**, enter your live URL exactly (e.g. `https://YOUR-USERNAME.github.io/portfolio/`).
+2. Click **Add property → URL prefix**, enter your live URL exactly: `https://shannu-code.github.io/portfolio/`.
 3. Verify ownership: choose **HTML tag** and copy the `<meta name="google-site-verification" ...>` tag into `<head>` of `index.html`, upload the change, then click **Verify**. (For `username.github.io` root sites, the **HTML file** method is easier.)
-4. In Search Console open **Sitemaps**, enter `sitemap.xml` and submit — after you have replaced the placeholder URL inside `sitemap.xml` with your real URL.
+4. In Search Console open **Sitemaps**, enter `sitemap.xml` and submit — `sitemap.xml` already contains your real live URL.
 5. Use **URL Inspection** → paste your homepage → **Request indexing**.
 
 **Honest reality check:** a new site will **not** bring buyers from Google right away. It can take weeks or months to appear in search, and it may never rank high. Google Search Console only helps Google discover and index it — it does not guarantee visitors. So share your portfolio link **directly**: WhatsApp status, Instagram bio, LinkedIn, college groups, alongside your Fiverr/Upwork profile (only where platform rules allow external links). Marketplaces like Fiverr and Upwork already have buyers, though competition is strong.
@@ -164,13 +176,13 @@ Portfolio/
 │  ├─ shop.html          demo one-page website (fictional tiffin centre)
 │  ├─ chatbot.html       demo FAQ chatbot (offline keyword matching)
 │  └─ game.html          demo mini game "Star Catch" (30 seconds)
-├─ sitemap.xml           replace placeholder URL after hosting
+├─ sitemap.xml           already points to the live GitHub Pages URL
 ├─ robots.txt            allows search engines; keeps workspace.html out of search
 ├─ .nojekyll             for GitHub Pages
 └─ README.md             this guide
 ```
 
-> **Owner Work Hub (`workspace.html`)**: open it at `https://YOUR-SITE/workspace.html` from any device. It opens Gmail, GitHub, Netlify, Fiverr, Upwork, Search Console, etc. on their **official** sites and shows a daily checklist. It is a public shortcut page — it has **no login of its own** and stores **no passwords**, so never type a password into it or add one. Real login/logout belongs to each official platform (and EarnStudio has its own real login for your private tracker).
+> **Owner Work Hub (`workspace.html`)**: open it at `https://shannu-code.github.io/portfolio/workspace.html` (Netlify: `https://shanmukha-anand-portfolio.netlify.app/workspace`) from any device. It opens Gmail, GitHub, Netlify, Fiverr, Upwork, Search Console, etc. on their **official** sites and shows a daily checklist. It is a public shortcut page — it has **no login of its own** and stores **no passwords**, so never type a password into it or add one. Real login/logout belongs to each official platform (and EarnStudio has its own real login for your private tracker).
 
 ## 8. Do NOT do these
 
