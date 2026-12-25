@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruchulu Tiffin Centre — Demo One-Page Website</title>
+  <meta name="description" content="Sample one-page website demo for a fictional tiffin service. Built with HTML, CSS and JavaScript as a portfolio sample.">
+  <style>
+    :root { --ink:#1c1917; --muted:#78716c; --cream:#fffaf2; --card:#ffffff; --line:#f0e2cf; --orange:#c2410c; --orange-dark:#9a3412; --green:#15803d; --amber-soft:#fff1dc; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--cream); line-height:1.6; }
+    a { color: inherit; }
+    .demo-bar { background:#1c1917; color:#fde9d0; font-size:.82rem; text-align:center; padding:9px 14px; }
+    .demo-bar a { color:#fcd34d; font-weight:700; text-decoration:none; }
+    .wrap { width:100%; max-width:1020px; margin:0 auto; padding:0 18px; }
+    header.hero { background: linear-gradient(160deg, #fff3e0 0%, #ffe2c2 100%); padding: 26px 0 46px; border-bottom:1px solid var(--line); }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:38px; }
+    .logo { font-weight:800; font-size:1.15rem; letter-spacing:-.02em; }
+    .logo span { color: var(--orange); }
+    .nav a.call { background:#fff; border:1px solid var(--line); padding:8px 14px; border-radius:999px; text-decoration:none; font-weight:700; font-size:.88rem; }
+    .hero-grid { display:grid; grid-template-columns: 1.15fr .85fr; gap:28px; align-items:center; }
+    .pill { display:inline-flex; align-items:center; gap:7px; background:#fff; border:1px solid var(--line); padding:6px 12px; border-radius:999px; font-size:.8rem; font-weight:700; color:var(--green); margin-bottom:14px; }
+    h1 { font-size: clamp(1.9rem, 4.5vw, 2.9rem); line-height:1.15; margin:0 0 14px; letter-spacing:-.02em; }
+    .hero p { color:#57534e; margin:0 0 20px; max-width:46ch; }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 18px; border-radius:12px; font-weight:700; text-decoration:none; border:1.5px solid transparent; cursor:pointer; font-size:.95rem; }
+    .btn-main { background: var(--orange); color:#fff; }
+    .btn-main:hover { background: var(--orange-dark); }
+    .btn-ghost { background:#fff; border-color: var(--line); color: var(--ink); }
+    .hero-card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:22px; box-shadow: 0 16px 36px rgba(120,60,10,.12); }
+    .hero-card h2 { margin:0 0 10px; font-size:1.05rem; }
+    .hero-card ul { list-style:none; padding:0; margin:0; display:grid; gap:9px; font-size:.92rem; color:#57534e; }
+    .hero-card li { display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed var(--line); padding-bottom:9px; }
+    .hero-card li:last-child { border-bottom:0; padding-bottom:0; }
+    .hero-card b { color: var(--ink); white-space:nowrap; }
+    section { padding: 52px 0; }
+    .sec-head { margin-bottom: 24px; }
+    .eyebrow { color: var(--orange); font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin:0 0 6px; }
+    h2.sec-title { font-size: clamp(1.45rem, 3vw, 1.95rem); margin:0 0 8px; letter-spacing:-.015em; }
+    .sec-head p { margin:0; color: var(--muted); }
+    .menu-grid { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:14px; }
+    .dish { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:6px; }
+    .dish .emoji { font-size:1.7rem; }
+    .dish h3 { margin:0; font-size:1rem; }
+    .dish p { margin:0; font-size:.84rem; color: var(--muted); flex:1; }
+    .dish .cost { font-weight:800; color: var(--orange-dark); }
+    .dish button { margin-top:8px; border:1.5px solid var(--line); background:var(--cream); border-radius:10px; min-height:38px; font-weight:700; cursor:pointer; font-size:.86rem; }
+    .dish button:hover { border-color: var(--orange); color: var(--orange-dark); }
+    .dish button.selected { background:#dcfce7; border-color:#86efac; color:#166534; }
+    .order-box { margin-top:22px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px; }
+    .order-box h3 { margin:0 0 6px; }
+    .order-box p { margin:0 0 12px; color: var(--muted); font-size:.9rem; }
+    .order-lines { list-style:none; margin:0 0 10px; padding:0; display:grid; gap:6px; font-size:.92rem; }
+    .order-lines li { display:flex; justify-content:space-between; gap:10px; }
+    .order-total { font-size:1.1rem; font-weight:800; border-top:1px dashed var(--line); padding-top:10px; margin:4px 0 14px; display:flex; justify-content:space-between; }
+    .order-note { font-size:.82rem; color: var(--muted); margin:10px 0 0; min-height:1.2em; }
+    .info-grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:14px; }
+    .info { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; }
+    .info .ico { font-size:1.4rem; display:block; margin-bottom:6px; }
+    .info h3 { margin:0 0 4px; font-size:1rem; }
+    .info p { margin:0; color:var(--muted); font-size:.9rem; }
+    footer { background:#1c1917; color:#d6d3d1; padding:26px 0; font-size:.86rem; }
+    footer .wrap { display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    footer a { color:#fcd34d; text-decoration:none; font-weight:700; }
+    @media (max-width: 820px) { .hero-grid { grid-template-columns:1fr; } .menu-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .info-grid { grid-template-columns:1fr; } }
+    @media (max-width: 420px) { .menu-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">DEMO WEBSITE · Ruchulu Tiffin Centre is a <strong>fictional business</strong> · <a href="../index.html">← Back to Shanmukha's portfolio</a></div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="nav">
+        <div class="logo">Ruchulu<span>.</span> Tiffin Centre</div>
+        <a class="call" href="#order">Order now ↓</a>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <div class="pill"><span aria-hidden="true">●</span> Open 6 AM – 9 PM · Every day (demo times)</div>
+          <h1>Hot, homely tiffins &amp; meals — delivered fresh in Vijayawada.</h1>
+          <p>Idli, dosa, chapati and full meals made fresh every morning. Perfect for breakfast, lunch and dinner. This is a sample website for a fictional tiffin service.</p>
+          <div class="btns">
+            <a class="btn btn-main" href="#order">See menu &amp; order</a>
+            <a class="btn btn-ghost" href="#visit">Timings &amp; delivery</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Highlights">
+          <h2>Why customers like it (demo)</h2>
+          <ul>
+            <li><span>🍳 Freshly cooked daily</span><b>Morning &amp; evening</b></li>
+            <li><span>🛵 Home delivery</span><b>3 km radius</b></li>
+            <li><span>💰 Pocket-friendly</span><b>From ₹30</b></li>
+            <li><span>🏠 Monthly tiffin plans</span><b>Demo available</b></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="menu">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Today's menu (sample)</p>
+          <h2 class="sec-title">Pick your items</h2>
+          <p>Tap items to add them to the order summary. Prices are sample demo prices in ₹.</p>
+        </div>
+        <div class="menu-grid" id="menu-grid">
+          <article class="dish" data-name="Idli (2 pcs)" data-price="30" data-emoji="🍥">
+            <span class="emoji" aria-hidden="true">🍥</span><h3>Idli (2 pcs)</h3><p>Soft idlis with sambar and coconut chutney.</p><span class="cost">₹30</span>
+            <button type="button" aria-pressed="false">Add to order</button>
+          </article>
+          <article class="dish" data-name="Plain Dosa" data-price="40" data-emoji="🥞">
+            <span class="emoji" aria-hidden="true">🥞</span><h3>Plain Dosa</h3><p>Crispy dosa with chutney and sambar.</p><span class="cost">₹40</span>
+            <button type="button" aria-pressed="false">Add to order</button>
+          </article>
+          <article class="dish" data-name="Veg Meals" data-price="80" data-emoji="🍛">
+            <span class="emoji" aria-hidden="true">🍛</span><h3>Veg Meals</h3><p>Rice, sambar, dal, curry, curd and sweet.</p><span class="cost">₹80</span>
+            <button type="button" aria-pressed="false">Add to order</button>
+          </article>
+          <article class="dish" data-name="Chapati (2 pcs)" data-price="40" data-emoji="🫓">
+            <span class="emoji" aria-hidden="true">🫓</span><h3>Chapati (2 pcs)</h3><p>Soft chapatis with curry of the day.</p><span class="cost">₹40</span>
+            <button type="button" aria-pressed="false">Add to order</button>
+          </article>
+        </div>
+
+        <div class="order-box" id="order">
+          <h3>Your demo order</h3>
+          <p>This is a sample page — the order is not really sent.</p>
+          <ul class="order-lines" id="order-lines"><li><span>No items yet</span><span>₹0</span></li></ul>
+          <div class="order-total"><span>Total</span><span id="order-total">₹0</span></div>
+          <div class="btns">
+            <button class="btn btn-main" type="button" id="copy-order">Copy order message</button>
+            <button class="btn btn-ghost" type="button" id="clear-order">Clear</button>
+          </div>
+          <p class="order-note" id="order-note" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Visit or call</p>
+          <h2 class="sec-title">Timings &amp; delivery</h2>
+          <p>Sample details for a fictional tiffin centre.</p>
+        </div>
+        <div class="info-grid">
+          <div class="info"><span class="ico" aria-hidden="true">🕕</span><h3>Timings</h3><p>Breakfast 6 AM – 10 AM<br>Lunch 12 PM – 3 PM<br>Dinner 6 PM – 9 PM (sample)</p></div>
+          <div class="info"><span class="ico" aria-hidden="true">🛵</span><h3>Delivery area</h3><p>Within 3 km of the shop (sample area). Free delivery on orders above ₹149 (demo).</p></div>
+          <div class="info"><span class="ico" aria-hidden="true">📍</span><h3>Address</h3><p>Main Road, Vijayawada, Andhra Pradesh (fictional demo address).</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>This is a sample website for a fictional business — no real orders are taken.</span>
+      <a href="../index.html">← Back to portfolio</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var selected = {};
+      var grid = document.getElementById('menu-grid');
+      var lines = document.getElementById('order-lines');
+      var totalEl = document.getElementById('order-total');
+      var note = document.getElementById('order-note');
+
+      function money(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+
+      function render() {
+        var keys = Object.keys(selected).filter(function (k) { return selected[k] && selected[k].qty > 0; });
+        var total = 0;
+        lines.replaceChildren();
+        if (!keys.length) {
+          var li = document.createElement('li');
+          var a = document.createElement('span'); a.textContent = 'No items yet';
+          var b = document.createElement('span'); b.textContent = '₹0';
+          li.appendChild(a); li.appendChild(b); lines.appendChild(li);
+        }
+        keys.forEach(function (k) {
+          var item = selected[k];
+          total += item.price * item.qty;
+          var li = document.createElement('li');
+          var a = document.createElement('span'); a.textContent = item.name + ' × ' + item.qty;
+          var b = document.createElement('span'); b.textContent = money(item.price * item.qty);
+          li.appendChild(a); li.appendChild(b); lines.appendChild(li);
+        });
+        totalEl.textContent = money(total);
+      }
+
+      grid.addEventListener('click', function (event) {
+        var btn = event.target.closest('button');
+        if (!btn) return;
+        var card = btn.closest('.dish');
+        var name = card.getAttribute('data-name');
+        var price = Number(card.getAttribute('data-price'));
+        if (selected[name]) {
+          delete selected[name];
+          btn.textContent = 'Add to order';
+          btn.classList.remove('selected');
+          btn.setAttribute('aria-pressed', 'false');
+        } else {
+          selected[name] = { name: name, price: price, qty: 1 };
+          btn.textContent = 'Added ✓';
+          btn.classList.add('selected');
+          btn.setAttribute('aria-pressed', 'true');
+        }
+        note.textContent = '';
+        render();
+      });
+
+      document.getElementById('clear-order').addEventListener('click', function () {
+        selected = {};
+        grid.querySelectorAll('button').forEach(function (b) {
+          b.textContent = 'Add to order';
+          b.classList.remove('selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        note.textContent = '';
+        render();
+      });
+
+      document.getElementById('copy-order').addEventListener('click', function () {
+        var keys = Object.keys(selected);
+        if (!keys.length) { note.textContent = 'Add at least one item first.'; return; }
+        var text = 'Order (demo):\n' + keys.map(function (k) {
+          var it = selected[k];
+          return '- ' + it.name + ' x ' + it.qty + ' = ' + money(it.price * it.qty);
+        }).join('\n') + '\nTotal: ' + totalEl.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { note.textContent = 'Order message copied (demo only — nothing was sent).'; })
+            .catch(function () { note.textContent = 'Could not copy here. In a real site this order would open WhatsApp.'; });
+        } else {
+          note.textContent = 'Clipboard is not available here. In a real site this order would open WhatsApp.';
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
