@@ -13,6 +13,11 @@ const SITE_CONFIG = {
   //  'email'    -> opens the visitor's email app with the message pre-filled
   FORM_MODE: 'whatsapp',
 
+  // Netlify-hosted copy: deliver the form by e-mail through Netlify Forms
+  // when the page is served from *.netlify.app. GitHub Pages / local previews
+  // automatically keep using FORM_MODE above (WhatsApp).
+  NETLIFY_FORMS_ON_NETLIFY: true,
+
   // For FORM_MODE 'endpoint': e.g. 'https://formspree.io/f/yourid'
   // (for Web3Forms use 'https://api.web3forms.com/submit' and add the
   //  hidden access_key input described in README.md)
@@ -168,6 +173,32 @@ function initContactForm() {
     const waNumber = String(SITE_CONFIG.WHATSAPP_NUMBER || '').replace(/\D/g, '');
     const email = String(SITE_CONFIG.EMAIL || '').trim();
     const text = messageText(data);
+
+    // --- Netlify-hosted copy: deliver to the owner's inbox via Netlify Forms ---
+    // Only runs on *.netlify.app; GitHub Pages and local previews keep using FORM_MODE.
+    const host = String(window.location.hostname || '').toLowerCase();
+    if (SITE_CONFIG.NETLIFY_FORMS_ON_NETLIFY === true && (host === 'netlify.app' || host.endsWith('.netlify.app'))) {
+      const body = new URLSearchParams();
+      fd.forEach((value, key) => body.append(key, String(value)));
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      try {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+        });
+        if (!res.ok) throw new Error('Netlify Forms returned ' + res.status);
+        form.reset();
+        setStatus('Thanks! Your enquiry has been sent. I usually reply within 24 hours.', 'ok');
+      } catch (err) {
+        setStatus('Could not send right now. Please try again in a minute, or use the WhatsApp / email link above.', 'err');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send enquiry';
+      }
+      return;
+    }
 
     // --- WhatsApp mode ---
     if (mode === 'whatsapp') {
